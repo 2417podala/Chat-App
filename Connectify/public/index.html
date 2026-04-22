@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connectify | Real-time Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div class="bg-blur"></div>
+  <div class="bg-gradient"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="logo">
+        <i data-lucide="zap" class="logo-icon"></i>
+        <h1 class="navbar-title">Connectify</h1>
+      </div>
+      <div id="user-status" class="status-indicator hidden">
+        <span class="status-dot"></span>
+        <span id="current-user-display"></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <!-- Content Card -->
+    <div class="content-card">
+      <div id="register-container" class="section">
+        <div class="welcome-header">
+          <i data-lucide="message-square" class="hero-icon"></i>
+          <h2>Welcome to Connectify</h2>
+          <p>Join the conversation instantly. Enter your username to get started.</p>
+        </div>
+        <div class="input-group">
+          <input id="username" type="text" class="input" placeholder="Your username...">
+          <button id="registerBtn" class="button">
+            <span>Get Started</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Section -->
+      <div id="chat-container" class="section hidden">
+        <div class="chat-header">
+          <div class="recipient-badge">
+            <i data-lucide="user"></i>
+            <input id="recipient" type="text" class="input-ghost" placeholder="Recipient username...">
+          </div>
+        </div>
+
+        <div id="messages" class="messages">
+          <div class="empty-state">
+            <i data-lucide="messages-square"></i>
+            <p>No messages yet. Start chatting!</p>
+          </div>
+        </div>
+
+        <div class="chat-input-wrapper">
+          <div class="chat-input">
+            <input id="inputMessage" type="text" class="input" placeholder="Type your message here...">
+            <button id="sendMessageBtn" class="button-icon">
+              <i data-lucide="send"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>
